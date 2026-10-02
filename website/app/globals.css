@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eee9df;
+  --foreground: #15140f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--background); }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.grain {
+  opacity: .035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E");
+}
+
+.field { display: flex; flex-direction: column; gap: .65rem; }
+.field > span { font-size: 10px; text-transform: uppercase; letter-spacing: .17em; opacity: .48; }
+.field > b { font-size: 1.15rem; font-weight: 500; letter-spacing: -.035em; }
+.field input[type="range"] { width: 100%; accent-color: #b63d24; }
+
+.stat-cell { background: #eee9df; padding: 1rem; min-height: 95px; display: flex; flex-direction: column; justify-content: space-between; }
+.stat-cell span { font-size: 9px; text-transform: uppercase; letter-spacing: .17em; opacity: .4; }
+.stat-cell b { font-size: 1.1rem; font-weight: 500; letter-spacing: -.03em; }
+
+.product-object { position: relative; width: 96px; height: 155px; transform-style: preserve-3d; transform: rotateX(-7deg) rotateY(-25deg); }
+.product-face { position: absolute; border: 1px solid rgba(21,20,15,.28); background: linear-gradient(145deg, #e8e1d4, #b8ae9b); box-shadow: inset 0 0 24px rgba(255,255,255,.28); }
+.product-front { inset: 0; border-radius: 12px; }
+.product-front:after { content: ""; position: absolute; left: 9px; right: 9px; top: 44%; height: 1px; background: rgba(21,20,15,.25); }
+.product-front span { position: absolute; right: 10px; top: 24%; width: 2px; height: 22px; border-radius: 8px; background: rgba(21,20,15,.35); }
+.product-side { width: 27px; height: 145px; right: -20px; top: 7px; transform: rotateY(68deg); transform-origin: left; background: #948976; }
+.product-top { width: 90px; height: 27px; top: -19px; left: 5px; transform: rotateX(70deg); transform-origin: bottom; background: #f6f0e7; }
+
+.laptop-object { position: relative; width: 150px; height: 110px; transform: rotate(-5deg); }
+.laptop-screen { position: absolute; left: 22px; top: 0; width: 112px; height: 74px; border: 4px solid #22211d; border-radius: 6px; background: radial-gradient(circle at 40% 35%, #c9825b, #6b6356 70%); transform: perspective(200px) rotateX(-4deg); }
+.laptop-base { position: absolute; left: 4px; bottom: 16px; width: 145px; height: 18px; border-radius: 3px 3px 14px 14px; background: linear-gradient(#b9b0a1, #6e675d); transform: perspective(180px) rotateX(55deg); box-shadow: 0 14px 24px rgba(0,0,0,.17); }
+
+.scooter-object { position: relative; width: 170px; height: 120px; }
+.wheel { position: absolute; bottom: 4px; width: 48px; height: 48px; border: 8px solid #22211d; border-radius: 50%; background: #aaa08e; box-shadow: inset 0 0 0 8px #dcd4c6; }
+.wheel-a { left: 6px; } .wheel-b { right: 5px; }
+.scooter-body { position: absolute; left: 39px; bottom: 35px; width: 86px; height: 42px; border-radius: 45% 55% 40% 40%; background: linear-gradient(135deg, #b63d24, #71311f); transform: rotate(-5deg); box-shadow: 0 11px 20px rgba(0,0,0,.16); }
+.scooter-seat { position: absolute; left: 53px; bottom: 76px; width: 61px; height: 11px; border-radius: 12px; background: #25231e; transform: rotate(-4deg); }
+.scooter-stem { position: absolute; right: 42px; top: 11px; width: 7px; height: 70px; border-radius: 8px; background: #413d35; transform: rotate(-12deg); transform-origin: bottom; }
+.scooter-handle { position: absolute; right: 23px; top: 10px; width: 49px; height: 5px; border-radius: 8px; background: #25231e; transform: rotate(-6deg); }
+
+.phone-object { position: relative; width: 84px; height: 164px; border-radius: 20px; background: linear-gradient(145deg, #d5ccbd, #776f62); border: 1px solid rgba(21,20,15,.3); box-shadow: 14px 20px 36px rgba(0,0,0,.2), inset -8px -12px 28px rgba(0,0,0,.11); transform: rotate(11deg) skewY(-2deg); }
+.phone-camera { position: absolute; left: 11px; top: 12px; width: 28px; height: 28px; border-radius: 9px; background: #27241f; box-shadow: inset 0 0 0 8px #454038; }
+.phone-glow { position: absolute; right: 10px; bottom: 14px; width: 31px; height: 78px; border-radius: 99px; background: rgba(255,255,255,.17); filter: blur(3px); }
+
+.agent-orb {
+  background: radial-gradient(circle at 35% 28%, #f5ede0 0%, #c9825b 42%, #8b4e34 72%, #15140f 100%);
+  box-shadow: 0 0 70px rgba(201,130,91,.28), inset -20px -24px 55px rgba(21,20,15,.35);
+}
+
+@media (max-width: 640px) {
+  .product-object { transform: scale(.86) rotateX(-7deg) rotateY(-25deg); }
+  .grain { opacity: .025; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.ac-object { transform: rotateX(-4deg) rotateY(-22deg) scale(.82, .58); }
+.ac-object .product-front:after { top: 66%; box-shadow: 0 7px 0 rgba(21,20,15,.16), 0 14px 0 rgba(21,20,15,.12); }
+.car-object { transform: scale(1.18,.82); }
+.car-object .scooter-stem, .car-object .scooter-handle { display: none; }
+.car-object .scooter-body { left: 29px; bottom: 37px; width: 116px; height: 46px; border-radius: 30px 44px 18px 18px; }
+.car-object .scooter-seat { left: 55px; bottom: 70px; width: 62px; height: 28px; border-radius: 28px 28px 5px 5px; background: linear-gradient(135deg,#7a7266,#3d3932); transform: skewX(-13deg); }
+.tv-object .laptop-base { left: 56px; bottom: 5px; width: 32px; height: 24px; border-radius: 0; transform: none; }
+.tv-object:after { content:""; position:absolute; left:43px; bottom:-2px; width:58px; height:5px; border-radius:8px; background:#413d35; }
+
+input[type="range"] { cursor: ew-resize; }
+::selection { background: #15140f; color: #eee9df; }
+
+@media print {
+  header, .grain, button { display: none !important; }
+  main, section, footer { background: white !important; color: black !important; }
+}
